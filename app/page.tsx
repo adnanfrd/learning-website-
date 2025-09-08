@@ -1,33 +1,18 @@
-import React from "react";
 import { Star, Users } from "lucide-react";
 import Image from "next/image";
 
-const Hero = () => {
+export default function HomePage() {
   return (
-    <section className="relative px-6 py-16 max-w-7xl mx-auto bg-white overflow-hidden">
-      {/* Background Waves */}
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className="absolute inset-0 w-full h-full -z-10"
-      >
-        <defs>
-          <pattern
-            id="wave-pattern"
-            width="60"
-            height="60"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M0 30 Q 15 0, 30 30 T 60 30"
-              fill="none"
-              stroke="#d1d5db"
-              strokeWidth="1"
-            />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#wave-pattern)" />
-      </svg>
-
+    <>
+    {/* hero section */}
+      <section
+      className="relative px-6 py-16 max-w-7xl mx-auto bg-white overflow-hidden"
+      style={{
+        backgroundImage: "url('/d1slyWNLomUm7eU304IY5rDDr8.svg')",
+        backgroundRepeat: "repeat",
+        backgroundSize: "auto",
+      }}
+    >
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <h1 className="text-5xl font-bold leading-tight mb-6">
@@ -63,14 +48,54 @@ const Hero = () => {
             <Users className="w-5 h-5 text-blue-600" />
             <span className="font-semibold">80k Users</span>
           </div>
-          <div className="absolute bottom-4 right-34 bg-white rounded-full px-4 py-2 shadow-md flex items-center space-x-2">
+          <div className="absolute bottom-4 right-4 bg-white rounded-full px-4 py-2 shadow-md flex items-center space-x-2">
             <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
             <span className="font-semibold">4.5 Trustpilot</span>
           </div>
         </div>
       </div>
     </section>
-  );
-};
+    {/* guarantee setion */}
+      <section className="relative py-20 bg-white text-center overflow-hidden">
+      {/* Background Swirls */}
+      <svg
+        className="absolute top-0 left-0 w-full h-full -z-10"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 1440 320"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,160 C180,250 320,50 600,200 S1000,300 1440,120"
+          fill="none"
+          stroke="#f3f4f6"
+          strokeWidth="2"
+          opacity="0.5"
+        />
+        <path
+          d="M0,300 C250,100 600,300 900,150 S1300,50 1440,250"
+          fill="none"
+          stroke="#f3f4f6"
+          strokeWidth="2"
+          opacity="0.5"
+        />
+      </svg>
 
-export default Hero;
+      {/* Heading */}
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 flex justify-center items-center gap-2">
+        <span>Earn or</span>
+        <span className="bg-black text-white px-4 py-1 rounded-full -rotate-2 inline-block">
+          Get Your Money Back
+        </span>
+      </h2>
+
+      {/* Paragraph */}
+      <p className="max-w-2xl mx-auto text-gray-500 text-lg leading-relaxed">
+        We teach a real skill — you will learn to build AI agents that help
+        businesses: write copy, automate workflows, and create content. If you
+        do not land a client and earn within 3 months — we will give you your
+        money back.
+      </p>
+    </section>
+    </>
+  )
+}
