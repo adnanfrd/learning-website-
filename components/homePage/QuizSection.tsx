@@ -1,0 +1,32 @@
+import React from "react";
+import { ArrowRight } from "lucide-react";
+
+const QuizSection = () => {
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 items-center gap-12">
+        
+        {/* Left Text */}
+        <div>
+          <h2 className="text-3xl md:text-4xl font-bold text-black leading-snug mb-6">
+            Take our FREE quiz to go to the next level in freelancing journey
+          </h2>
+          <button className="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md px-6 py-3 flex items-center gap-2 transition">
+            Get Your Freelancing Plan Now <ArrowRight size={18} />
+          </button>
+        </div>
+
+        {/* Right Image */}
+        <div>
+          <img
+            src="/quiz_img.avif"
+            alt="Quiz Section"
+            className="rounded-2xl shadow-md w-full"
+          />
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default QuizSection;
