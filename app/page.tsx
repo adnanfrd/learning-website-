@@ -1,3 +1,4 @@
+import { Skiper40 } from "@/components/ui/skiper-ui/skiper40";
 import { Star, Users } from "lucide-react";
 import Image from "next/image";
 
@@ -96,6 +97,7 @@ export default function HomePage() {
         money back.
       </p>
     </section>
+    <Skiper40/>
     </>
   )
 }
