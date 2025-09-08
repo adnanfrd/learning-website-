@@ -5,13 +5,11 @@ import { ArrowRight } from "lucide-react";
 const Header = () => {
   return (
     <nav className="flex items-center justify-between px-10 py-6 bg-white">
-      {/* Logo */}
       <div className="flex items-center cursor-pointer space-x-2">
         <Image src="/logo.png" width={40} height={40} alt="Logo" />
         <span className="font-bold text-lg text-black">Jobescape</span>
       </div>
 
-      {/* Nav Links */}
       <div className="hidden md:flex items-center gap-2 font-normal space-x-8">
         <a
           href="#courses"
@@ -51,7 +49,6 @@ const Header = () => {
         </a>
       </div>
 
-      {/* Buttons */}
       <div className="flex items-center space-x-4">
         <button className="flex items-center gap-1 hover:scale-110 bg-gray-100 hover:bg-gray-200 text-black px-4 py-2 rounded-md transition">
           Login
