@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,6 +11,7 @@ const Header = () => {
   return (
     <nav className="flex items-center justify-between px-6 md:px-10 py-6 bg-white relative shadow-sm">
       {/* Logo */}
+     <Link href="/">
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
@@ -19,6 +21,7 @@ const Header = () => {
         <Image src="/logo.png" width={40} height={40} alt="Logo" />
         <span className="font-bold text-lg text-black">Jobescape</span>
       </motion.div>
+     </Link>
 
       {/* Desktop Nav */}
       <div className="hidden md:flex items-center gap-2 font-normal space-x-8">
