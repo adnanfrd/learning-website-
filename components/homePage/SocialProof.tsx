@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import { Star } from "lucide-react";
 import React from "react";
 import { motion } from "framer-motion";

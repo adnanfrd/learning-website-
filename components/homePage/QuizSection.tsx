@@ -3,10 +3,8 @@ import { ArrowRight } from "lucide-react";
 
 const QuizSection = () => {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-[#fafafa]">
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 items-center gap-12">
-        
-        {/* Left Text */}
         <div>
           <h2 className="text-3xl md:text-4xl font-bold text-black leading-snug mb-6">
             Take our FREE quiz to go to the next level in freelancing journey
@@ -16,7 +14,6 @@ const QuizSection = () => {
           </button>
         </div>
 
-        {/* Right Image */}
         <div>
           <img
             src="/quiz_img.avif"
