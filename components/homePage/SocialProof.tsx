@@ -1,5 +1,7 @@
+'use client';
 import { Star } from "lucide-react";
 import React from "react";
+import { motion } from "framer-motion";
 
 const reviews = [
   {
@@ -49,17 +51,24 @@ const reviews = [
 const TrustpilotStars = () => (
   <div className="flex space-x-1 mb-3">
     {[...Array(5)].map((_, i) => (
-      <div className="bg-[#30a46c] p-1" key={i}>
-              <span key={i} className="text-white text-lg"><Star/></span>
-      </div>
+      <motion.div
+        key={i}
+        whileHover={{ scale: 1.3 }}
+        transition={{ type: "spring", stiffness: 300 }}
+        className="bg-[#30a46c] p-1 rounded"
+      >
+        <Star className="text-white w-5 h-5" />
+      </motion.div>
     ))}
   </div>
 );
 
 const SocialProof = () => {
   return (
-    <section id="testimonials" className="py-16 bg-white"
-     style={{
+    <section
+      id="testimonials"
+      className="py-16 bg-white"
+      style={{
         backgroundImage: "url('/d1slyWNLomUm7eU304IY5rDDr8.svg')",
         backgroundRepeat: "repeat",
         backgroundSize: "auto",
@@ -69,26 +78,46 @@ const SocialProof = () => {
         <h2 className="text-3xl font-bold mb-10">Social Proof</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {reviews.map((review, idx) => (
-            <div
+            <motion.div
               key={idx}
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 200, damping: 12 }}
               className="bg-white border border-[#fafafa] rounded-xl p-5 shadow-sm"
             >
               <div className="flex items-center mb-3">
-                <img
+                <motion.img
+                  whileHover={{ scale: 1.2 }}
+                  transition={{ type: "spring", stiffness: 200 }}
                   src={review.image}
                   alt={review.name}
                   className="w-10 h-10 rounded-full object-cover mr-3"
                 />
                 <div>
-                  <h3 className="font-semibold text-gray-900">{review.name}</h3>
-                  <p className="text-sm text-gray-500">{review.date}</p>
+                  <motion.h3
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ type: "spring", stiffness: 200 }}
+                    className="font-semibold text-gray-900"
+                  >
+                    {review.name}
+                  </motion.h3>
+                  <motion.p
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ type: "spring", stiffness: 200 }}
+                    className="text-sm text-gray-500"
+                  >
+                    {review.date}
+                  </motion.p>
                 </div>
               </div>
               <TrustpilotStars />
-              <p className="text-gray-700 text-md  leading-relaxed">
+              <motion.p
+                whileHover={{ scale: 1.03 }}
+                transition={{ type: "spring", stiffness: 200 }}
+                className="text-gray-700 text-md leading-relaxed"
+              >
                 {review.text}
-              </p>
-            </div>
+              </motion.p>
+            </motion.div>
           ))}
         </div>
       </div>
