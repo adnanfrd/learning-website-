@@ -1,14 +1,40 @@
-import Courses from "@/components/homePage/courses";
-import FAQ from "@/components/homePage/FAQ";
-import FitForYouCarousel from "@/components/homePage/FitForYouCarousel";
+import dynamic from "next/dynamic";
 import GetSection from "@/components/homePage/GetSection";
 import GuarenteeSection from "@/components/homePage/GuarenteeSection";
 import HeroSection from "@/components/homePage/HeroSection";
-import HowItWorks from "@/components/homePage/owItWorks";
-import QuizCTA from "@/components/homePage/quickCTA";
-import QuizSection from "@/components/homePage/QuizSection";
-import QuizSectiontwo from "@/components/homePage/QuizSectiontwo";
-import SocialProof from "@/components/homePage/SocialProof";
+
+// Lazy load components below the fold with loading states
+const Courses = dynamic(() => import("@/components/homePage/courses"));
+const FAQ = dynamic(() => import("@/components/homePage/FAQ"));
+const FitForYouCarousel = dynamic(
+  () => import("@/components/homePage/FitForYouCarousel")
+);
+const HowItWorks = dynamic(() => import("@/components/homePage/owItWorks"), {
+  loading: () => (
+    <div className="min-h-[400px] flex items-center justify-center">
+      Loading...
+    </div>
+  ),
+});
+const QuizCTA = dynamic(() => import("@/components/homePage/quickCTA"));
+const QuizSection = dynamic(() => import("@/components/homePage/QuizSection"), {
+  loading: () => (
+    <div className="min-h-[500px] flex items-center justify-center">
+      Loading quiz...
+    </div>
+  ),
+});
+const QuizSectiontwo = dynamic(
+  () => import("@/components/homePage/QuizSectiontwo"),
+  {
+    loading: () => (
+      <div className="min-h-[500px] flex items-center justify-center">
+        Loading quiz...
+      </div>
+    ),
+  }
+);
+const SocialProof = dynamic(() => import("@/components/homePage/SocialProof"));
 
 export default function HomePage() {
   return (
