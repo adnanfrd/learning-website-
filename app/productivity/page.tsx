@@ -13,7 +13,13 @@ import {
 
 export default function ProductivityWithAI() {
   return (
-    <main className="bg-white text-gray-900">
+    <main className="bg-white text-gray-900"
+       style={{
+        backgroundImage: "url('/d1slyWNLomUm7eU304IY5rDDr8.svg')",
+        backgroundRepeat: "repeat",
+        backgroundSize: "auto",
+      }}
+    >
       {/* Hero Section */}
       <section className="text-center py-24 px-6 max-w-5xl mx-auto">
         <motion.h1
@@ -77,12 +83,7 @@ export default function ProductivityWithAI() {
 
       {/* Benefits Section */}
       <section className="bg-gray-50 py-20 px-6"
-        style={{
-        backgroundImage: "url('/d1slyWNLomUm7eU304IY5rDDr8.svg')",
-        backgroundRepeat: "repeat",
-        backgroundSize: "auto",
-      }}
-      >
+          >
         <h2 className="text-4xl font-bold text-center mb-12">
           Why Professionals Love It
         </h2>
