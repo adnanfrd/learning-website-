@@ -3,6 +3,7 @@ import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, FreeMode } from "swiper/modules";
 import "swiper/css";
+import Image from "next/image";
 
 const images = [
   "/fit1.avif",
@@ -37,9 +38,11 @@ const FitForYouCarousel = () => {
           {images.map((src, index) => (
             <SwiperSlide key={index} style={{ width: "250px" }}>
               <div className="rounded-2xl overflow-hidden shadow-md">
-                <img
+                <Image
                   src={src}
                   alt={`fit-${index}`}
+                  width={250}
+                  height={250}
                   className="w-full h-[250px] object-cover"
                 />
               </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 const QuizSection = () => {
   return (
@@ -15,9 +16,11 @@ const QuizSection = () => {
         </div>
 
         <div>
-          <img
+          <Image
             src="/quiz_img.avif"
             alt="Quiz Section"
+            width={500}
+            height={500}
             className="rounded-2xl shadow-md w-full"
           />
         </div>

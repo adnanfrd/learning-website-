@@ -1,5 +1,6 @@
 'use client';
 import { motion } from "framer-motion";
+import Image from "next/image";
 import React from "react";
 
 const QuizSection = () => {
@@ -7,9 +8,11 @@ const QuizSection = () => {
     <section className="bg-[#fafafa] py-16">
       <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
         <div>
-          <img
+          <Image
             src="/womenmen.avif" 
             alt="Quiz section"
+            width={500}
+            height={500}
             className="rounded-2xl shadow-lg"
           />
         </div>

@@ -1,7 +1,8 @@
 import React from "react";
 import { Youtube, Instagram } from "lucide-react";
-import { SiTiktok } from "react-icons/si";
+import { SiTiktok } from "react-icons/si"; 
 import Link from "next/link";
+import Image from "next/image";
 
 const Footer = () => {
   return (
@@ -9,7 +10,9 @@ const Footer = () => {
       <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
         <div className="flex flex-col items-center md:items-start gap-4">
           <div className="flex items-center gap-2">
-            <img src="/logo.png" alt="Jobescape Logo" className="h-8" />
+            <Image src="/logo.png" alt="Jobescape Logo"
+            height={32} width={32}
+             className="h-8 w-8" />
             <span className="text-white font-semibold text-lg">Jobescape</span>
           </div>
 

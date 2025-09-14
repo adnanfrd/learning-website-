@@ -33,9 +33,11 @@ const ReviewHero = () => {
           </div>
 
           <div className="mt-10 md:mt-0">
-            <img
+            <Image
               src="/review_hero.svg"
               alt="Review illustration"
+              width={440}
+              height={380}
               className="w-[380px] md:w-[440px]"
             />
           </div>
