@@ -2,6 +2,7 @@
 
 import { Search, User, PlayCircle, CreditCard, HelpCircle } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function HelpCenterPage() {
   return (
@@ -9,12 +10,12 @@ export default function HelpCenterPage() {
       <header className="flex justify-between bg-[#2664eb] items-center px-6 py-4 text-sm">
         <h1 className="font-semibold text-white">Jobescape Help Center</h1>
         <nav className="flex text-white items-center gap-6">
-          <a href="#" className="hover:underline">
+          <Link href="/terms/terms-conditions" className="hover:underline">
             Terms and conditions
-          </a>
-          <a href="#" className="hover:underline">
+          </Link>
+          <Link href="/auth/login" className="hover:underline">
             Login
-          </a>
+          </Link>
           <div className="flex items-center gap-1 cursor-pointer">
             <span>English</span>
             <span>▼</span>

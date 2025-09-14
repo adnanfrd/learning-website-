@@ -14,8 +14,9 @@ export default function ClientLayoutWrapper({
 
   const hiddenRoutes = [
     "/faqhelp",
-    "/login",
-    "/signup",
+    "/auth/login",
+    "/auth/chat-v3",
+    "/auth/reset-password",
     "/reviews",
     "/terms/terms-conditions",
     "/terms/privacy-policy",
