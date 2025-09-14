@@ -9,7 +9,7 @@ const courses = [
     hours: "15 learning hours",
     description:
       "Master persuasive writing that sells—from attention grabbing headlines to landing pages, ad copy, and email sequences. Learn the psychology of buying, proven copy formulas, and how to freelance with confidence using AI tools.",
-    image: "/copywriter-illustration.png",
+    image: "/course1.png",
   },
   {
     title: "Media Buyer/Facebook Ads Manager",
@@ -18,7 +18,7 @@ const courses = [
     hours: "16 learning hours",
     description:
       "Learn how to launch, scale, and optimize Facebook & Instagram ad campaigns that convert. This track is ideal for those who want to freelance with e-commerce brands, coaches, or digital products.",
-    image: "/ads-illustration.png",
+    image: "/course2.png",
   },
   {
     title: "Social Media Manager",
@@ -27,7 +27,7 @@ const courses = [
     hours: "13 learning hours",
     description:
       "Learn how to grow and manage social media accounts like a pro. From content creation to scheduling, analytics, and trendspotting—you will master Instagram, TikTok, and other platforms. Plus discover how to go viral and turn views into real income.",
-    image: "/social-media-illustration.png",
+    image: "/course3.png",
   },
   {
     title: "AI Powered Problem Solver",
@@ -36,7 +36,7 @@ const courses = [
     hours: "16 learning hours",
     description:
       "As a freelancer, you will leverage powerful tools like ChatGPT, Midjourney, and Make.com to deliver high-impact services—from content generation to automation and digital productivity. You will learn how to create visuals, write faster and build bots.",
-    image: "/ai-problem-solver-illustration.png",
+    image: "/course4.png",
   },
 ];
 
@@ -52,7 +52,7 @@ const Courses = () => {
           {courses.map((course, index) => (
             <div
               key={index}
-              className="bg-[#fafafa] rounded-2xl shadow-sm border border-gray-100 p-6 flex justify-between items-start relative overflow-hidden"
+              className="bg-[#fafafa] rounded-2xl shadow-sm border border-gray-100 p-6 flex justify-between items-start relative overflow-hidden transform transition duration-300 hover:scale-105"
             >
               <div className="max-w-lg">
                 <span className="inline-block text-xs font-medium text-white bg-blue-600 px-3 py-1 rounded-md mb-3">
@@ -64,7 +64,8 @@ const Courses = () => {
                   <span>{course.lessons}</span>
                   <span>{course.hours}</span>
                 </div>
-                <p className="text-[#9999a0] text-md leading-relaxed">
+                {/* Hide on mobile, show on md+ */}
+                <p className="text-[#9999a0] text-md leading-relaxed hidden md:block">
                   {course.description}
                 </p>
               </div>
@@ -73,8 +74,8 @@ const Courses = () => {
                 <Image
                   src={course.image}
                   alt={course.title}
-                  width={120}
-                  height={120}
+                  width={150}
+                  height={150}
                   className="object-contain"
                 />
               </div>
