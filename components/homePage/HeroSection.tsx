@@ -15,7 +15,6 @@ const HeroSection = () => {
       }}
     >
       <div className="grid lg:grid-cols-2 gap-12 items-center">
-        {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
@@ -30,23 +29,23 @@ const HeroSection = () => {
             like writing, content creation, and automation without any
             experience.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 mb-8">
+          <div className="flex flex-row items-center gap-4 mb-8">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md px-6 py-3 flex items-center justify-center transition"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md px-6 py-3 flex items-center justify-center transition min-w-[250px] whitespace-nowrap"
             >
               Get Your Freelancing Plan
               <span className="ml-2">→</span>
             </motion.button>
-            <p className="text-sm text-gray-500 text-center">
+
+            <p className="text-sm text-gray-500">
               Take the FREE quiz to get a personalized learning plan to earn
               from home!
             </p>
           </div>
         </motion.div>
 
-        {/* Right Image + Badges */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
@@ -61,7 +60,6 @@ const HeroSection = () => {
             className="rounded-2xl"
           />
 
-          {/* Left Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -72,7 +70,6 @@ const HeroSection = () => {
             <span className="font-semibold">80k Users</span>
           </motion.div>
 
-          {/* Right Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

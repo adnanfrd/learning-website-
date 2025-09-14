@@ -26,15 +26,14 @@ const Header = () => {
       {/* Desktop Nav */}
       <div className="hidden md:flex items-center gap-2 font-normal space-x-8">
         {["Courses", "How It Works", "Testimonials", "FAQ", "Contact", "Reviews"].map((item) => (
-          <motion.div
+          <motion.a
             key={item}
+            href={`#${item.toLowerCase().replace(/\s+/g, "")}`}
             whileHover={{ scale: 1.08 }}
             className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded transition"
           >
-            <Link href={`#${item.toLowerCase().replace(/\s+/g, "")}`} >
-              {item} <ArrowRight size={14} />
-            </Link>
-          </motion.div>
+            {item} <ArrowRight size={14} />
+          </motion.a>
         ))}
       </div>
 
@@ -72,13 +71,13 @@ const Header = () => {
             className="absolute top-full left-0 w-full bg-white shadow-md md:hidden flex flex-col items-start px-6 py-4 space-y-4 z-50"
           >
             {["Courses", "How It Works", "Testimonials", "FAQ", "Contact", "Reviews"].map((item) => (
-              <Link
+              <a
                 key={item}
                 href={`#${item.toLowerCase().replace(/\s+/g, "")}`}
                 className="w-full text-black hover:bg-gray-100 px-3 py-2 rounded transition"
               >
                 {item}
-              </Link>
+              </a>
             ))}
             <button className="w-full bg-gray-100 text-black px-4 py-2 rounded-md hover:bg-gray-200 transition">
               Login
