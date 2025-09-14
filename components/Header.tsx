@@ -37,14 +37,8 @@ const Header = () => {
         ))}
       </div>
 
-      {/* Desktop Buttons */}
       <div className="hidden md:flex items-center space-x-4">
-        <motion.button
-          whileHover={{ scale: 1.08 }}
-          className="flex items-center gap-1 bg-gray-100 hover:bg-gray-200 text-black px-4 py-2 rounded-md transition"
-        >
-          Login
-        </motion.button>
+        
         <motion.button
           whileHover={{ scale: 1.08 }}
           className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-5 py-2 transition"
