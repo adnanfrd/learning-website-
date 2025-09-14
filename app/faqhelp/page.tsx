@@ -6,7 +6,6 @@ import Image from "next/image";
 export default function HelpCenterPage() {
   return (
     <main className="bg-white text-gray-900">
-      {/* Navbar */}
       <header className="flex justify-between bg-[#2664eb] items-center px-6 py-4 text-sm">
         <h1 className="font-semibold text-white">Jobescape Help Center</h1>
         <nav className="flex text-white items-center gap-6">
@@ -23,7 +22,6 @@ export default function HelpCenterPage() {
         </nav>
       </header>
 
-      {/* Hero */}
       <section className="bg-gradient-to-b from-blue-600 to-blue-200 py-16 text-center">
         <h2 className="text-2xl md:text-3xl font-semibold text-white mb-6">
           Advices and answers from Jobescape Team 🚀

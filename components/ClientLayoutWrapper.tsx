@@ -12,7 +12,15 @@ export default function ClientLayoutWrapper({
 }) {
   const pathname = usePathname();
 
-  const hiddenRoutes = ["/faqhelp", "/login", "/signup", "/reviews", "/terms/terms-conditions" , "/terms/privacy-policy", "/terms/subscription-terms"];
+  const hiddenRoutes = [
+    "/faqhelp",
+    "/login",
+    "/signup",
+    "/reviews",
+    "/terms/terms-conditions",
+    "/terms/privacy-policy",
+    "/terms/subscription-terms",
+  ];
   const hideLayout = hiddenRoutes.includes(pathname);
 
   return (

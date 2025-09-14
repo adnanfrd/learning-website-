@@ -3,20 +3,19 @@
 export default function SubscriptionPolicyPage() {
   return (
     <main className="min-h-screen bg-white text-gray-800 px-6 md:px-16 py-12 max-w-5xl mx-auto leading-relaxed">
-      {/* Title */}
-      <h1 className="text-3xl md:text-4xl font-bold mb-6">Subscription Terms</h1>
+      <h1 className="text-3xl md:text-4xl font-bold mb-6">
+        Subscription Terms
+      </h1>
       <p className="mb-6 text-sm text-gray-500">
         Date of Last Revision: February 3rd, 2025
       </p>
 
-      {/* Intro */}
       <p className="mb-8">
         Please read this Agreement thoroughly and carefully. The purpose of this
         Agreement is to establish the terms and conditions under which the User
         obtains access to the investment learning materials.
       </p>
 
-      {/* Sections */}
       <section className="mb-10">
         <h2 className="text-xl font-semibold mb-4">Scope of Application</h2>
         <p>
@@ -35,9 +34,9 @@ export default function SubscriptionPolicyPage() {
         </h2>
         <p className="mb-4">
           For our Services, we may offer a subscription plan at introductory
-          rate (“introductory offer”), additional paid features, and subscription
-          plans (weekly, monthly, quarterly, or otherwise, depending on the
-          option you select at purchase).
+          rate (“introductory offer”), additional paid features, and
+          subscription plans (weekly, monthly, quarterly, or otherwise,
+          depending on the option you select at purchase).
         </p>
         <ul className="list-disc list-inside space-y-2">
           <li>
@@ -75,9 +74,7 @@ export default function SubscriptionPolicyPage() {
             You may cancel any time before the end of the billing period via
             your Account (“Unsubscribe”) or by contacting support.
           </li>
-          <li>
-            Deleting the app does not cancel subscriptions.
-          </li>
+          <li>Deleting the app does not cancel subscriptions.</li>
           <li>
             Cancelled subscriptions remain active until the end of the
             then-current period.
@@ -135,7 +132,6 @@ export default function SubscriptionPolicyPage() {
         </p>
       </section>
 
-      {/* Contact Section */}
       <section className="mb-10">
         <h2 className="text-xl font-semibold mb-4">Contacts</h2>
         <p className="mb-2">Nomad Venture Studio</p>
