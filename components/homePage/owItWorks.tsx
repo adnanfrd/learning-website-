@@ -5,7 +5,8 @@ const steps = [
     number: 1,
     title: (
       <>
-        Take a <span className="bg-black text-white px-2 py-0.5 rounded-md">quiz</span>
+        Take a{" "}
+        <span className="bg-black text-white px-2 py-0.5 rounded-md">quiz 📋</span>
       </>
     ),
     description:
@@ -16,7 +17,9 @@ const steps = [
     title: (
       <>
         Get access to{" "}
-        <span className="bg-black text-white px-2 py-0.5 rounded-md">courses</span>
+        <span className="bg-black text-white px-2 py-0.5 rounded-md">
+          courses 📚
+        </span>
       </>
     ),
     description:
@@ -27,7 +30,9 @@ const steps = [
     title: (
       <>
         Use{" "}
-        <span className="bg-black text-white px-2 py-0.5 rounded-md">20+ 🚀</span>{" "}
+        <span className="bg-black text-white px-2 py-0.5 rounded-md">
+         🚀 20+ 
+        </span>{" "}
         AI Assistants
       </>
     ),
@@ -39,7 +44,9 @@ const steps = [
     title: (
       <>
         Get support and{" "}
-        <span className="bg-black text-white px-2 py-0.5 rounded-md">ready-to-use</span>{" "}
+        <span className="bg-black text-white px-2 py-0.5 rounded-md">
+          ready-to-use 👌
+        </span>{" "}
         templates
       </>
     ),
@@ -51,7 +58,7 @@ const steps = [
     title: (
       <>
         Start offering{" "}
-        <span className="bg-black text-white px-2 py-0.5 rounded-md">your</span>{" "}
+        <span className="bg-black text-white px-2 py-0.5 rounded-md">💻 your</span>{" "}
         services
       </>
     ),
@@ -63,10 +70,8 @@ const steps = [
 const HowItWorks = () => {
   return (
     <section id="howitworks" className="relative py-16">
-      {/* Title */}
       <h2 className="text-center text-3xl font-bold mb-12">How It Works</h2>
 
-      {/* Steps */}
       <div className="space-y-12 relative">
         {steps.map((step, index) => (
           <div
@@ -75,14 +80,12 @@ const HowItWorks = () => {
               index % 2 === 0 ? "flex-row" : "flex-row-reverse"
             }`}
           >
-            {/* Number Circle */}
             <div className="flex-shrink-0">
               <div className="w-10 h-10 flex items-center justify-center bg-blue-600 text-white font-bold rounded-full shadow">
                 {step.number}
               </div>
             </div>
 
-            {/* Card */}
             <div className="bg-white rounded-xl shadow p-6 flex-1">
               <h3 className="text-lg font-semibold mb-2">{step.title}</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
@@ -93,7 +96,6 @@ const HowItWorks = () => {
         ))}
       </div>
 
-      {/* Connector Lines (SVG background) */}
       <svg
         className="absolute inset-0 w-full h-full -z-10"
         xmlns="http://www.w3.org/2000/svg"

@@ -24,21 +24,18 @@ const FitForYouCarousel = () => {
         <Swiper
           modules={[Autoplay, FreeMode]}
           spaceBetween={20}
-          slidesPerView={"auto"} // allow smooth continuous scroll
-          freeMode={true} // enable free scrolling
+          slidesPerView={"auto"}
+          freeMode={true}
           autoplay={{
-            delay: 0, // continuous flow
+            delay: 0,
             disableOnInteraction: false,
-            pauseOnMouseEnter: true, // stop when hover
+            pauseOnMouseEnter: true,
           }}
-          speed={4000} // adjust speed for smooth flow
+          speed={4000}
           loop={true}
         >
           {images.map((src, index) => (
-            <SwiperSlide
-              key={index}
-              style={{ width: "250px" }} // fixed width so multiple images show in flow
-            >
+            <SwiperSlide key={index} style={{ width: "250px" }}>
               <div className="rounded-2xl overflow-hidden shadow-md">
                 <img
                   src={src}
