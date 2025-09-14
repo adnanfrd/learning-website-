@@ -44,35 +44,31 @@ const Courses = () => {
   return (
     <section id="courses" className="py-20 bg-white relative">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Heading */}
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
           Our Courses
         </h2>
 
-        {/* Courses Grid */}
         <div className="grid md:grid-cols-2 gap-8">
           {courses.map((course, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex justify-between items-start relative overflow-hidden"
+              className="bg-[#fafafa] rounded-2xl shadow-sm border border-gray-100 p-6 flex justify-between items-start relative overflow-hidden"
             >
-              {/* Left Content */}
               <div className="max-w-lg">
                 <span className="inline-block text-xs font-medium text-white bg-blue-600 px-3 py-1 rounded-md mb-3">
                   Course
                 </span>
-                <h3 className="text-xl font-semibold mb-2">{course.title}</h3>
-                <div className="text-sm text-gray-500 mb-3 flex gap-4">
+                <h3 className="text-2xl font-semibold mb-2">{course.title}</h3>
+                <div className="text-md text-gray-600 mb-3 font-semibold flex gap-4">
                   <span>{course.modules}</span>
                   <span>{course.lessons}</span>
                   <span>{course.hours}</span>
                 </div>
-                <p className="text-gray-600 text-sm leading-relaxed">
+                <p className="text-[#9999a0] text-md leading-relaxed">
                   {course.description}
                 </p>
               </div>
 
-              {/* Right Illustration */}
               <div className="ml-4 flex-shrink-0">
                 <Image
                   src={course.image}

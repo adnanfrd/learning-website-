@@ -6,7 +6,9 @@ const steps = [
     title: (
       <>
         Take a{" "}
-        <span className="bg-black text-white px-2 py-0.5 rounded-md">quiz 📋</span>
+        <span className="bg-black text-white px-2 py-0.5 rounded-md">
+          quiz 📋
+        </span>
       </>
     ),
     description:
@@ -31,7 +33,7 @@ const steps = [
       <>
         Use{" "}
         <span className="bg-black text-white px-2 py-0.5 rounded-md">
-         🚀 20+ 
+          🚀 20+
         </span>{" "}
         AI Assistants
       </>
@@ -58,7 +60,9 @@ const steps = [
     title: (
       <>
         Start offering{" "}
-        <span className="bg-black text-white px-2 py-0.5 rounded-md">💻 your</span>{" "}
+        <span className="bg-black text-white px-2 py-0.5 rounded-md">
+          💻 your
+        </span>{" "}
         services
       </>
     ),
@@ -80,34 +84,34 @@ const HowItWorks = () => {
               index % 2 === 0 ? "flex-row" : "flex-row-reverse"
             }`}
           >
+            <svg
+              className="absolute inset-0 w-full h-full -z-10"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M 150 50 Q 300 150 150 250 Q 0 350 150 450"
+                stroke="#2563eb"
+                strokeWidth="2"
+                strokeDasharray="4 4"
+                fill="none"
+              />
+            </svg>
+
             <div className="flex-shrink-0">
-              <div className="w-10 h-10 flex items-center justify-center bg-blue-600 text-white font-bold rounded-full shadow">
+              <div className="w-15 h-15 text-2xl flex items-center justify-center bg-blue-600 text-white font-bold rounded-full shadow">
                 {step.number}
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow p-6 flex-1">
-              <h3 className="text-lg font-semibold mb-2">{step.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
+            <div className="bg-[#fafafa] rounded-xl shadow p-6 flex-1 transform transition duration-300 hover:scale-105">
+              <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
+              <p className="text-gray-600 text-lg leading-relaxed">
                 {step.description}
               </p>
             </div>
           </div>
         ))}
       </div>
-
-      <svg
-        className="absolute inset-0 w-full h-full -z-10"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M 150 50 Q 300 150 150 250 Q 0 350 150 450"
-          stroke="#2563eb"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-          fill="none"
-        />
-      </svg>
     </section>
   );
 };

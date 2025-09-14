@@ -5,7 +5,6 @@ import { motion } from "framer-motion"
 const GuarenteeSection = () => {
   return (
     <section className="relative py-20 bg-white text-center overflow-hidden">
-      {/* Background Swirls */}
       <motion.svg
         className="absolute top-0 left-0 w-full h-full -z-10"
         xmlns="http://www.w3.org/2000/svg"
@@ -28,7 +27,6 @@ const GuarenteeSection = () => {
         />
       </motion.svg>
 
-      {/* Heading */}
       <motion.h2
         className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 flex flex-col sm:flex-row justify-center items-center gap-2"
       >
