@@ -1,6 +1,7 @@
 import React from "react";
 import { Youtube, Instagram } from "lucide-react";
 import { SiTiktok } from "react-icons/si"; // Lucide doesn't have TikTok, so we mix in react-icons
+import Link from "next/link";
 
 const Footer = () => {
   return (
@@ -28,17 +29,16 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Right Section: Links */}
         <div className="flex flex-col md:items-end gap-2 mt-6 md:mt-0 text-sm text-gray-300">
-          <a href="#" className="hover:text-white">
+          <Link href="/terms/privacy-policy" className="hover:text-white">
             Privacy Policy
-          </a>
-          <a href="#" className="hover:text-white">
+          </Link>
+          <Link href="/terms/subscription-terms" className="hover:text-white">
             Subscription Policy
-          </a>
-          <a href="#" className="hover:text-white">
+          </Link>
+          <Link href="/terms/terms-conditions" className="hover:text-white">
             Terms & Conditions
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

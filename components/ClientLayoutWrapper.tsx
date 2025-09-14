@@ -3,7 +3,7 @@
 
 import { usePathname } from "next/navigation";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Footer from "@/app/terms/Footer";
 
 export default function ClientLayoutWrapper({
   children,
@@ -12,7 +12,7 @@ export default function ClientLayoutWrapper({
 }) {
   const pathname = usePathname();
 
-  const hiddenRoutes = ["/faqhelp", "/login", "/signup", "/reviews"];
+  const hiddenRoutes = ["/faqhelp", "/login", "/signup", "/reviews", "/terms/terms-conditions" , "/terms/privacy-policy", "/terms/subscription-terms"];
   const hideLayout = hiddenRoutes.includes(pathname);
 
   return (
