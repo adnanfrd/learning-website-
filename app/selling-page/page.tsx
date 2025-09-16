@@ -13,7 +13,7 @@ export default function SellingPage() {
           <span className="font-bold text-lg">Jobescape</span>
         </div>
         <div className="flex items-center gap-4">
-          <span className="text-sm font-semibold">00:44</span>
+          <span className="text-sm font-semibold">05:00</span>
           <button className="bg-blue-600 text-white px-4 py-2 rounded-lg">Get My Plan</button>
         </div>
       </header>
