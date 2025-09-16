@@ -444,7 +444,57 @@ const steps: Step[] = [
   {
     id: "bar-5",
     items: [
-      // If you want more items, add here; but per spec final route already done in step 4
+      {
+        id: "5-1",
+        type: "radio",
+        text: "How confident are you in starting your AI freelancing journey?",
+        options: [
+          "Very confident",
+          "Somewhat confident",
+          "Neutral",
+          "Not very confident",
+          "Not confident at all",
+        ],
+      },
+      {
+        id: "5-2",
+        type: "checkbox",
+        text: "Which areas would you like to focus on in your AI freelancing plan? Choose all that apply",
+        options: [
+          "Building AI chatbots",
+          "Creating AI marketing content",
+          "Automating business processes",
+          "Learning AI tool integrations",
+          "Finding clients",
+        ],
+      },
+      {
+        id: "5-3",
+        type: "radio",
+        text: "What is your preferred learning style?",
+        options: [
+          "Step-by-step guides",
+          "Video tutorials",
+          "Hands-on projects",
+          "Live workshops",
+          "Self-paced reading",
+        ],
+      },
+      {
+        id: "5-4",
+        type: "transition",
+        title: "Your Journey to AI Freelancing Starts Now!",
+        description:
+          "With JobEscape, you’ll get tailored resources to match your learning style and goals. Get ready to build your first AI project!",
+        image: "/next-step.png",
+      },
+      {
+        id: "5-5",
+        type: "transition",
+        title: "Finalizing Your AI-Expert Plan...",
+        description: "We’re putting the finishing touches on your personalized plan. Ready to dive in?",
+        image: "/next-step.png",
+      },
     ],
   },
 ];

@@ -19,9 +19,11 @@ export default function ClientLayoutWrapper({
     "/auth/reset-password",
     "/reviews",
     "/quiz",
+    "/selling-page",
     "/terms/terms-conditions",
     "/terms/privacy-policy",
     "/terms/subscription-terms",
+    
   ];
   const hideLayout = hiddenRoutes.includes(pathname);
 
