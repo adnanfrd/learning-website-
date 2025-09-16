@@ -3,9 +3,13 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { Menu } from "lucide-react";
+  import { useRouter } from "next/navigation";
+
 
 export default function Home() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+const router = useRouter();
+
 
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-blue-600 to-blue-900 text-white overflow-x-hidden">
@@ -47,7 +51,7 @@ export default function Home() {
       </div>
 
       <main className="flex flex-col items-center text-center px-4 py-2">
-         <div>
+         <div className="mb-2">
         <Image
           src="/logo_white_desktop.webp"
           alt="Background Pattern Top"
@@ -100,7 +104,10 @@ export default function Home() {
       </main>
 
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2">
-        <button className="bg-blue-500 hover:bg-blue-700 px-8 py-3 rounded-lg font-bold shadow-lg">
+        <button 
+         onClick={() => router.push("/quiz")}
+        className="bg-blue-500 hover:bg-blue-700 px-8 py-3 rounded-lg font-bold shadow-lg"
+        >
           Get started
         </button>
       </div>

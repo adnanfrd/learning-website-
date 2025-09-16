@@ -18,6 +18,7 @@ export default function ClientLayoutWrapper({
     "/auth/chat-v3",
     "/auth/reset-password",
     "/reviews",
+    "/quiz",
     "/terms/terms-conditions",
     "/terms/privacy-policy",
     "/terms/subscription-terms",
