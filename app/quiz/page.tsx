@@ -677,7 +677,7 @@ export default function QuizPage() {
           <button onClick={goPrev} className="text-2xl cursor-pointer">
             <ChevronLeft />
           </button>
-          <span className="absolute left-1/2 -translate-x-1/2 text-md text-gray-900 font-medium">
+          <span className="absolute left-1/2 -translate-x-1/2 text-lg text-gray-900 font-medium">
             My Profile
           </span>
         </div>
