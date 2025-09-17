@@ -134,14 +134,12 @@ const steps: Step[] = [
       {
         id: "7",
         type: "scale",
-        text:
-          "How true is this for you? \"I like the idea of earning with AI, but I’m not sure I can actually do it.\"",
+        text: 'How true is this for you? "I like the idea of earning with AI, but I’m not sure I can actually do it."',
       },
       {
         id: "8",
         type: "scale",
-        text:
-          "How true is this for you? \"I know I’m capable of more, but I don’t know where to start — and that frustrates me.\"",
+        text: 'How true is this for you? "I know I’m capable of more, but I don’t know where to start — and that frustrates me."',
       },
       {
         id: "9",
@@ -202,11 +200,7 @@ const steps: Step[] = [
         id: "2-3",
         type: "radio",
         text: "How much money do you want to make a year?",
-        options: [
-          "$30,000-$50,000",
-          "$50,000-$100,000",
-          "$100,000 and more",
-        ],
+        options: ["$30,000-$50,000", "$50,000-$100,000", "$100,000 and more"],
       },
       {
         id: "2-4",
@@ -232,13 +226,23 @@ const steps: Step[] = [
         id: "2-6",
         type: "radio",
         text: "How many hours do you typically work each day?",
-        options: ["Less than 4 hours", "4-6 hours", "6-8 hours", "More than 8 hours"],
+        options: [
+          "Less than 4 hours",
+          "4-6 hours",
+          "6-8 hours",
+          "More than 8 hours",
+        ],
       },
       {
         id: "2-7",
         type: "radio",
         text: "How many hours do you prefer to work each day? Currently:",
-        options: ["Less than 4 hours", "4-6 hours", "6-8 hours", "More than 8 hours"],
+        options: [
+          "Less than 4 hours",
+          "4-6 hours",
+          "6-8 hours",
+          "More than 8 hours",
+        ],
       },
       {
         id: "2-8",
@@ -288,8 +292,7 @@ const steps: Step[] = [
       {
         id: "3-3",
         type: "radio",
-        text:
-          "Did you know that with JobEscape, you get free access to 15+ AI tools in one place?",
+        text: "Did you know that with JobEscape, you get free access to 15+ AI tools in one place?",
         options: ["Yes, that sounds amazing!", "No, but I want to learn more!"],
       },
       {
@@ -303,7 +306,10 @@ const steps: Step[] = [
         id: "3-5",
         type: "radio",
         text: "Would you try an easy tech skill that can make you money fast?",
-        options: ["Sounds exciting - I'm ready to learn!", "Not sure yet - I need more info"],
+        options: [
+          "Sounds exciting - I'm ready to learn!",
+          "Not sure yet - I need more info",
+        ],
       },
       {
         id: "3-6",
@@ -360,7 +366,8 @@ const steps: Step[] = [
       {
         id: "3-13",
         type: "input",
-        title: "At what price would a personal freelancing plan with 15+ free AI tools start to feel too expensive?",
+        title:
+          "At what price would a personal freelancing plan with 15+ free AI tools start to feel too expensive?",
         placeholder: "Enter amount",
       },
       {
@@ -392,7 +399,12 @@ const steps: Step[] = [
         id: "4-2",
         type: "radio",
         text: "How much do you plan to make to achieve your goal?",
-        options: ["Up to $2000", "$2000-$5000", "$5000-$10000", "More than $10000"],
+        options: [
+          "Up to $2000",
+          "$2000-$5000",
+          "$5000-$10000",
+          "More than $10000",
+        ],
       },
       {
         id: "4-3",
@@ -492,7 +504,8 @@ const steps: Step[] = [
         id: "5-5",
         type: "transition",
         title: "Finalizing Your AI-Expert Plan...",
-        description: "We’re putting the finishing touches on your personalized plan. Ready to dive in?",
+        description:
+          "We’re putting the finishing touches on your personalized plan. Ready to dive in?",
         image: "/next-step.png",
       },
     ],
@@ -503,7 +516,9 @@ export default function QuizPage() {
   const [stepIndex, setStepIndex] = useState(0);
   const [itemIndex, setItemIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, any>>({});
-  const [checkboxState, setCheckboxState] = useState<Record<string, Set<string>>>({});
+  const [checkboxState, setCheckboxState] = useState<
+    Record<string, Set<string>>
+  >({});
   const [hideBars, setHideBars] = useState(false);
   const router = useRouter();
 
@@ -522,10 +537,16 @@ export default function QuizPage() {
           const s = checkboxState[it.id];
           return s && s.size > 0;
         }
-        return answers[it.id] !== undefined && answers[it.id] !== null && answers[it.id] !== "";
+        return (
+          answers[it.id] !== undefined &&
+          answers[it.id] !== null &&
+          answers[it.id] !== ""
+        );
       }).length
     : 0;
-  const progress = currentStep ? Math.round((answeredCount / currentStep.items.length) * 100) : 0;
+  const progress = currentStep
+    ? Math.round((answeredCount / currentStep.items.length) * 100)
+    : 0;
 
   const goPrev = () => {
     // go back one item if possible
@@ -602,7 +623,10 @@ export default function QuizPage() {
   // special behavior: for certain transition items we auto-advance after 10s
   useEffect(() => {
     if (!currentItem) return;
-    if (currentItem.type === "transition" && currentItem.title?.includes("10 seconds")) {
+    if (
+      currentItem.type === "transition" &&
+      currentItem.title?.includes("10 seconds")
+    ) {
       const t = setTimeout(() => {
         moveNext();
       }, 10000);
@@ -622,7 +646,11 @@ export default function QuizPage() {
         {steps.map((s, idx) => {
           const isPast = idx < stepIndex;
           const isCurrent = idx === stepIndex;
-          const widthStyle = isPast ? "100%" : isCurrent ? `${progress}%` : "0%";
+          const widthStyle = isPast
+            ? "100%"
+            : isCurrent
+            ? `${progress}%`
+            : "0%";
           return (
             <div
               key={s.id}
@@ -644,12 +672,14 @@ export default function QuizPage() {
 
   return (
     <div className="min-h-screen flex flex-col items-center px-4 py-10 bg-white text-black">
-      <div className="w-full max-w-2xl">
-        <div className="flex justify-between items-center mb-4">
-          <button onClick={goPrev} className="text-xl">
+      <div className="w-full max-w-4xl">
+        <div className="relative flex items-center mb-4">
+          <button onClick={goPrev} className="text-2xl cursor-pointer">
             <ChevronLeft />
           </button>
-          <span className="text-sm text-gray-900">My Profile</span>
+          <span className="absolute left-1/2 -translate-x-1/2 text-md text-gray-900 font-medium">
+            My Profile
+          </span>
         </div>
 
         {!hideBars && renderTopBars()}
@@ -661,34 +691,50 @@ export default function QuizPage() {
         ) : (
           <>
             {/* Render by type */}
-            {currentItem.type === "radio" && (
-              <div>
-                <h2 className="text-2xl font-bold mb-6">{currentItem.text}</h2>
-                <div className="flex flex-col gap-4">
-                  {currentItem.options.map((opt) => (
-                    <label
-                      key={opt}
-                      className={`border rounded-lg p-4 flex items-center justify-between cursor-pointer transition
-                    ${
-                      answers[currentItem.id] === opt
-                        ? "border-blue-600 bg-blue-50"
-                        : "border-gray-300"
-                    }`}
-                      onClick={() => handleRadio(currentItem.id, opt, true)}
-                    >
-                      <span className="text-left">{opt}</span>
-                      <input
-                        type="radio"
-                        name={`q-${currentItem.id}`}
-                        checked={answers[currentItem.id] === opt}
-                        readOnly
-                        className="w-5 h-5 text-blue-600"
-                      />
-                    </label>
-                  ))}
-                </div>
-              </div>
+           {currentItem.type === "radio" && (
+  <div>
+    <h2 className="text-2xl font-bold mb-6">{currentItem.text}</h2>
+    <div className="flex flex-col gap-4">
+      {currentItem.options.map((opt) => (
+        <label
+          key={opt}
+          className={`border rounded-lg p-4 flex items-center justify-between cursor-pointer transition
+          ${
+            answers[currentItem.id] === opt
+              ? "border-blue-600 bg-blue-50"
+              : "border-gray-300"
+          }`}
+          onClick={() => handleRadio(currentItem.id, opt, true)}
+        >
+          <span className="text-left">{opt}</span>
+
+          {/* Custom radio with tick */}
+          <span
+            className={`w-5 h-5 flex items-center justify-center rounded-full border transition
+              ${
+                answers[currentItem.id] === opt
+                  ? "bg-blue-600 border-blue-600"
+                  : "border-gray-400"
+              }`}
+          >
+            {answers[currentItem.id] === opt && (
+              <svg
+                className="w-3 h-3 text-white"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
             )}
+          </span>
+        </label>
+      ))}
+    </div>
+  </div>
+)}
+
 
             {currentItem.type === "yesno" && (
               <div>
@@ -730,11 +776,22 @@ export default function QuizPage() {
                       <label
                         key={opt}
                         className={`border rounded-lg p-4 flex items-center justify-between cursor-pointer transition
-                      ${checked ? "border-blue-600 bg-blue-50" : "border-gray-300"}`}
-                        onClick={() => handleCheckboxToggle(currentItem.id, opt)}
+                      ${
+                        checked
+                          ? "border-blue-600 bg-blue-50"
+                          : "border-gray-300"
+                      }`}
+                        onClick={() =>
+                          handleCheckboxToggle(currentItem.id, opt)
+                        }
                       >
                         <span className="text-left">{opt}</span>
-                        <input type="checkbox" checked={checked} readOnly className="w-5 h-5" />
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          readOnly
+                          className="w-5 h-5"
+                        />
                       </label>
                     );
                   })}
@@ -743,11 +800,15 @@ export default function QuizPage() {
                 <button
                   onClick={() => handleContinue()}
                   className={`mt-2 w-full py-3 rounded-lg font-semibold ${
-                    checkboxState[currentItem.id] && checkboxState[currentItem.id].size > 0
+                    checkboxState[currentItem.id] &&
+                    checkboxState[currentItem.id].size > 0
                       ? "bg-blue-600 text-white"
                       : "bg-gray-300 text-gray-600 cursor-not-allowed"
                   }`}
-                  disabled={!checkboxState[currentItem.id] || checkboxState[currentItem.id].size === 0}
+                  disabled={
+                    !checkboxState[currentItem.id] ||
+                    checkboxState[currentItem.id].size === 0
+                  }
                 >
                   Continue
                 </button>
@@ -761,7 +822,9 @@ export default function QuizPage() {
                   {[1, 2, 3, 4, 5].map((n) => (
                     <button
                       key={n}
-                      onClick={() => handleRadio(currentItem.id, String(n), true)}
+                      onClick={() =>
+                        handleRadio(currentItem.id, String(n), true)
+                      }
                       className="w-12 h-12 rounded-full border flex items-center justify-center"
                       aria-label={`Rate ${n}`}
                     >
@@ -775,11 +838,17 @@ export default function QuizPage() {
             {currentItem.type === "transition" && (
               <div className="flex flex-col items-center text-center">
                 {currentItem.image && (
-                  <img src={currentItem.image} alt={currentItem.title} className="w-48 h-48 mb-6" />
+                  <img
+                    src={currentItem.image}
+                    alt={currentItem.title}
+                    className="w-48 h-48 mb-6"
+                  />
                 )}
                 <h2 className="text-2xl font-bold mb-3">{currentItem.title}</h2>
                 {currentItem.description && (
-                  <p className="mb-6 whitespace-pre-line text-gray-700">{currentItem.description}</p>
+                  <p className="mb-6 whitespace-pre-line text-gray-700">
+                    {currentItem.description}
+                  </p>
                 )}
                 <button
                   onClick={() => handleContinue(true)}
@@ -792,8 +861,18 @@ export default function QuizPage() {
 
             {currentItem.type === "content" && (
               <div className="flex flex-col items-center text-left">
-                {currentItem.image && <img src={currentItem.image} alt={currentItem.title} className="w-28 h-28 mb-4" />}
-                {currentItem.title && <h3 className="text-xl font-bold mb-2">{currentItem.title}</h3>}
+                {currentItem.image && (
+                  <img
+                    src={currentItem.image}
+                    alt={currentItem.title}
+                    className="w-28 h-28 mb-4"
+                  />
+                )}
+                {currentItem.title && (
+                  <h3 className="text-xl font-bold mb-2">
+                    {currentItem.title}
+                  </h3>
+                )}
                 {currentItem.paragraphs?.map((p, i) => (
                   <p key={i} className="text-sm text-gray-700 mb-2 text-left">
                     {p}
@@ -816,7 +895,9 @@ export default function QuizPage() {
                   value={answers[currentItem.id] || ""}
                   onChange={(e) => setInput(currentItem.id, e.target.value)}
                   className="w-full border rounded-lg p-3 mb-4"
-                  type={currentItem.placeholder?.includes("@") ? "email" : "text"}
+                  type={
+                    currentItem.placeholder?.includes("@") ? "email" : "text"
+                  }
                 />
                 {/* If this is the email input page we also show checkbox for consent per spec */}
                 {currentItem.title.toLowerCase().includes("email") && (
@@ -824,15 +905,25 @@ export default function QuizPage() {
                     <input
                       type="checkbox"
                       checked={!!answers[`${currentItem.id}-consent`]}
-                      onChange={(e) => setAnswers((s) => ({ ...s, [`${currentItem.id}-consent`]: e.target.checked }))}
+                      onChange={(e) =>
+                        setAnswers((s) => ({
+                          ...s,
+                          [`${currentItem.id}-consent`]: e.target.checked,
+                        }))
+                      }
                     />
-                    <span className="text-sm">I agree to receive latest JobEscape news and updates via email</span>
+                    <span className="text-sm">
+                      I agree to receive latest JobEscape news and updates via
+                      email
+                    </span>
                   </label>
                 )}
                 <button
                   onClick={() => handleContinue(true)}
                   className={`mt-2 w-full py-3 rounded-lg font-semibold ${
-                    answers[currentItem.id] ? "bg-blue-600 text-white" : "bg-gray-300 text-gray-600 cursor-not-allowed"
+                    answers[currentItem.id]
+                      ? "bg-blue-600 text-white"
+                      : "bg-gray-300 text-gray-600 cursor-not-allowed"
                   }`}
                   disabled={!answers[currentItem.id]}
                 >
