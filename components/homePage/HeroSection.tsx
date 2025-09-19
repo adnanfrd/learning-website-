@@ -3,6 +3,7 @@ import { Star, Users } from "lucide-react";
 import Image from "next/image";
 import React from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const HeroSection = () => {
   return (
@@ -30,14 +31,16 @@ const HeroSection = () => {
             experience.
           </p>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-8">
-            <motion.button
+           <Link href="/auth/chat-v3">
+              <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md px-6 py-3 flex items-center justify-center transition min-w-[250px] whitespace-nowrap"
+              className="bg-blue-600 hover:bg-blue-700 cursor-pointer text-white font-medium rounded-md px-6 py-3 flex items-center justify-center transition min-w-[250px] whitespace-nowrap"
             >
               {" "}
               Get Your Freelancing Plan <span className="ml-2">→</span>{" "}
             </motion.button>
+            </Link>
             <p className="text-sm text-gray-500 max-w-xs">
               Take the FREE quiz to get a personalized learning plan to earn
               from home!

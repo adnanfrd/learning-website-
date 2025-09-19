@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const QuizSection = () => {
@@ -32,19 +33,20 @@ const QuizSection = () => {
           className="text-center md:text-left flex flex-col items-center md:items-start"
         >
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-snug">
-            Take our FREE quiz to go to{" "}
-            <br className="hidden sm:block" /> the next level in your
-            freelancing journey
+            Take our FREE quiz to go to <br className="hidden sm:block" /> the
+            next level in your freelancing journey
           </h2>
 
-          <motion.button
-            whileHover={{ scale: 1.05, backgroundColor: "#2563eb" }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="bg-blue-600 text-white cursor-pointer font-medium px-6 py-3 rounded-md shadow-md"
-          >
-            Get Your Freelancing Plan Now →
-          </motion.button>
+          <Link href="/auth/chat-v3">
+            <motion.button
+              whileHover={{ scale: 1.05, backgroundColor: "#2563eb" }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ duration: 0.2 }}
+              className="bg-blue-600 text-white cursor-pointer font-medium px-6 py-3 rounded-md shadow-md"
+            >
+              Get Your Freelancing Plan Now →
+            </motion.button>
+          </Link>
         </motion.div>
       </div>
     </section>
