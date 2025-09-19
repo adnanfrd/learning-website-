@@ -56,7 +56,6 @@ export default function SupportButton({
         )}
       </button>
 
-      {/* Popup */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -66,7 +65,6 @@ export default function SupportButton({
             transition={{ duration: 0.3 }}
             className="fixed bottom-20 z-10 right-6 w-80 sm:w-96 h-[480px] bg-white shadow-2xl rounded-xl flex flex-col overflow-hidden"
           >
-            {/* Header */}
             <div className="bg-blue-600 text-white p-4 flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <div className="flex -space-x-2">
@@ -96,7 +94,6 @@ export default function SupportButton({
               </button>
             </div>
 
-            {/* Messages */}
             <div className="flex-1 p-4 overflow-y-auto bg-gray-50 text-sm">
               {messages.length === 0 ? (
                 <>

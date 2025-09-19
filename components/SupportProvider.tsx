@@ -1,4 +1,3 @@
-// components/SupportProvider.tsx
 "use client";
 
 import { createContext, useContext, useState } from "react";
@@ -17,7 +16,6 @@ export function SupportProvider({ children }: { children: React.ReactNode }) {
   return (
     <SupportContext.Provider value={{ open, setOpen }}>
       {children}
-      {/* Popup is always mounted here */}
       <SupportButton open={open} setOpen={setOpen} />
     </SupportContext.Provider>
   );
