@@ -1,5 +1,7 @@
+"use client";
 import React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 
 const courses = [
   {
@@ -42,44 +44,56 @@ const courses = [
 
 const Courses = () => {
   return (
-    <section id="courses" className="py-20 bg-white relative">
-      <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
+    <section id="courses" className="py-16 sm:py-20 bg-white relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <motion.h2
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-12"
+        >
           Our Courses
-        </h2>
+        </motion.h2>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
           {courses.map((course, index) => (
-            <div
+            <motion.div
               key={index}
-              className="bg-[#fafafa] rounded-2xl shadow-sm border border-gray-100 p-6 flex justify-between items-start relative overflow-hidden transform transition duration-300 hover:scale-105"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.5, delay: index * 0.15 }}
+              viewport={{ once: true }}
+              className="bg-[#fafafa] rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start relative overflow-hidden"
             >
               <div className="max-w-lg">
                 <span className="inline-block text-xs font-medium text-white bg-blue-600 px-3 py-1 rounded-md mb-3">
                   Course
                 </span>
-                <h3 className="text-2xl font-semibold mb-2">{course.title}</h3>
-                <div className="text-md text-gray-600 mb-3 font-semibold flex gap-4">
+                <h3 className="text-lg sm:text-xl md:text-2xl font-semibold mb-2">
+                  {course.title}
+                </h3>
+                <div className="text-sm sm:text-md text-gray-600 mb-3 font-semibold flex flex-wrap gap-3">
                   <span>{course.modules}</span>
                   <span>{course.lessons}</span>
                   <span>{course.hours}</span>
                 </div>
-                {/* Hide on mobile, show on md+ */}
-                <p className="text-[#9999a0] text-md leading-relaxed hidden md:block">
+                <p className="text-[#9999a0] text-sm sm:text-base leading-relaxed hidden md:block">
                   {course.description}
                 </p>
               </div>
 
-              <div className="ml-4 flex-shrink-0">
+              <div className="mt-4 sm:mt-0 sm:ml-4 flex-shrink-0 flex justify-center sm:justify-end w-full sm:w-auto">
                 <Image
                   src={course.image}
                   alt={course.title}
-                  width={150}
-                  height={150}
-                  className="object-contain"
+                  width={140}
+                  height={140}
+                  className="object-contain w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40"
                 />
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

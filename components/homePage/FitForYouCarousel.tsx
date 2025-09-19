@@ -26,16 +26,18 @@ const FitForYouCarousel = () => {
           modules={[Autoplay, FreeMode]}
           spaceBetween={20}
           slidesPerView={"auto"}
-          freeMode={true}
+          freeMode={{
+            enabled: true,
+            momentum: false,
+          }}
           autoplay={{
             delay: 0,
             disableOnInteraction: false,
-            pauseOnMouseEnter: true,
           }}
-          speed={4000}
+          speed={5000}
           loop={true}
         >
-          {images.map((src, index) => (
+          {images.concat(images).map((src, index) => (
             <SwiperSlide key={index} style={{ width: "250px" }}>
               <div className="rounded-2xl overflow-hidden shadow-md">
                 <Image

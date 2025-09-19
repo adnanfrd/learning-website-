@@ -9,13 +9,13 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="flex items-center justify-between px-6 md:px-10 py-6 bg-white relative shadow-sm">
-      {/* Logo */}
+    <nav className="flex items-center justify-between px-4 sm:px-6 md:px-10 py-4 sm:py-6 bg-white relative shadow-sm">
       <Link href="/">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4 }}
+          whileHover={{ scale: 1.05 }}
           className="flex items-center cursor-pointer space-x-2"
         >
           <Image src="/logo.png" width={40} height={40} alt="Logo" />
@@ -23,12 +23,12 @@ const Header = () => {
         </motion.div>
       </Link>
 
-      {/* Desktop Nav */}
-      <div className="hidden md:flex items-center gap-2 font-normal space-x-8">
+      <div className="hidden md:flex items-center gap-2 font-normal space-x-6 lg:space-x-8">
         <Link href="#courses">
           <motion.span
             whileHover={{ scale: 1.08 }}
-            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded transition cursor-pointer"
+            transition={{ duration: 0.2 }}
+            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded cursor-pointer"
           >
             Courses <ArrowRight size={14} />
           </motion.span>
@@ -36,7 +36,8 @@ const Header = () => {
         <Link href="#howitworks">
           <motion.span
             whileHover={{ scale: 1.08 }}
-            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded transition cursor-pointer"
+            transition={{ duration: 0.2 }}
+            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded cursor-pointer"
           >
             How It Works <ArrowRight size={14} />
           </motion.span>
@@ -44,7 +45,8 @@ const Header = () => {
         <Link href="#testimonials">
           <motion.span
             whileHover={{ scale: 1.08 }}
-            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded transition cursor-pointer"
+            transition={{ duration: 0.2 }}
+            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded cursor-pointer"
           >
             Testimonials <ArrowRight size={14} />
           </motion.span>
@@ -52,7 +54,8 @@ const Header = () => {
         <Link href="/faqhelp">
           <motion.span
             whileHover={{ scale: 1.08 }}
-            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded transition cursor-pointer"
+            transition={{ duration: 0.2 }}
+            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded cursor-pointer"
           >
             FAQ <ArrowRight size={14} />
           </motion.span>
@@ -60,7 +63,8 @@ const Header = () => {
         <Link href="/contact">
           <motion.span
             whileHover={{ scale: 1.08 }}
-            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded transition cursor-pointer"
+            transition={{ duration: 0.2 }}
+            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded cursor-pointer"
           >
             Contact <ArrowRight size={14} />
           </motion.span>
@@ -68,19 +72,20 @@ const Header = () => {
         <Link href="/reviews">
           <motion.span
             whileHover={{ scale: 1.08 }}
-            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded transition cursor-pointer"
+            transition={{ duration: 0.2 }}
+            className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded cursor-pointer"
           >
             Reviews <ArrowRight size={14} />
           </motion.span>
         </Link>
       </div>
 
-      {/* Desktop Buttons */}
-      <div className="hidden md:flex items-center space-x-4">
+      <div className="hidden md:flex items-center space-x-3 lg:space-x-4">
         <Link href="/auth/login">
           <motion.button
             whileHover={{ scale: 1.08 }}
-            className="bg-gray-100 hover:bg-gray-200 text-black rounded-lg px-5 py-2 transition"
+            transition={{ duration: 0.2 }}
+            className="bg-gray-100 hover:bg-gray-200 text-black rounded-lg px-4 lg:px-5 py-2"
           >
             Login
           </motion.button>
@@ -88,14 +93,14 @@ const Header = () => {
         <Link href="/auth/chat-v3">
           <motion.button
             whileHover={{ scale: 1.08 }}
-            className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-5 py-2 transition"
+            transition={{ duration: 0.2 }}
+            className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4 lg:px-5 py-2"
           >
             Start Now
           </motion.button>
         </Link>
       </div>
 
-      {/* Mobile Hamburger */}
       <div className="md:hidden flex items-center">
         <button onClick={() => setIsOpen(!isOpen)} className="p-2">
           {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -111,33 +116,77 @@ const Header = () => {
             transition={{ duration: 0.3 }}
             className="absolute top-full left-0 w-full bg-white shadow-md md:hidden flex flex-col items-start px-6 py-4 space-y-4 z-50"
           >
-            <Link href="#courses" className="w-full text-black hover:bg-gray-100 px-3 py-2 rounded transition">
-              Courses
+            <Link href="#courses" className="w-full">
+              <motion.span
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+                className="block w-full text-black hover:bg-gray-100 px-3 py-2 rounded"
+              >
+                Courses
+              </motion.span>
             </Link>
-            <Link href="#howitworks" className="w-full text-black hover:bg-gray-100 px-3 py-2 rounded transition">
-              How It Works
+            <Link href="#howitworks" className="w-full">
+              <motion.span
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+                className="block w-full text-black hover:bg-gray-100 px-3 py-2 rounded"
+              >
+                How It Works
+              </motion.span>
             </Link>
-            <Link href="#testimonials" className="w-full text-black hover:bg-gray-100 px-3 py-2 rounded transition">
-              Testimonials
+            <Link href="#testimonials" className="w-full">
+              <motion.span
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+                className="block w-full text-black hover:bg-gray-100 px-3 py-2 rounded"
+              >
+                Testimonials
+              </motion.span>
             </Link>
-            <Link href="/faqhelp" className="w-full text-black hover:bg-gray-100 px-3 py-2 rounded transition">
-              FAQ
+            <Link href="/faqhelp" className="w-full">
+              <motion.span
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+                className="block w-full text-black hover:bg-gray-100 px-3 py-2 rounded"
+              >
+                FAQ
+              </motion.span>
             </Link>
-            <Link href="/contact" className="w-full text-black hover:bg-gray-100 px-3 py-2 rounded transition">
-              Contact
+            <Link href="/contact" className="w-full">
+              <motion.span
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+                className="block w-full text-black hover:bg-gray-100 px-3 py-2 rounded"
+              >
+                Contact
+              </motion.span>
             </Link>
-            <Link href="/reviews" className="w-full text-black hover:bg-gray-100 px-3 py-2 rounded transition">
-              Reviews
+            <Link href="/reviews" className="w-full">
+              <motion.span
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+                className="block w-full text-black hover:bg-gray-100 px-3 py-2 rounded"
+              >
+                Reviews
+              </motion.span>
             </Link>
-            <Link href="/login">
-              <button className="w-full bg-gray-100 text-black px-4 py-2 rounded-md hover:bg-gray-200 transition">
+            <Link href="/login" className="w-full">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+                className="w-full bg-gray-100 text-black px-4 py-2 rounded-md hover:bg-gray-200"
+              >
                 Login
-              </button>
+              </motion.button>
             </Link>
-            <Link href="/signup">
-              <button className="w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">
+            <Link href="/signup" className="w-full">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+                className="w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700"
+              >
                 Start Now
-              </button>
+              </motion.button>
             </Link>
           </motion.div>
         )}

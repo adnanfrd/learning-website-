@@ -6,7 +6,7 @@ const steps = [
     title: (
       <>
         Take a{" "}
-        <span className="bg-black text-white px-2 py-0.5 rounded-md">
+        <span className="bg-black text-white px-2 py-0.5 rounded-md inline-block -rotate-2">
           quiz 📋
         </span>
       </>
@@ -19,7 +19,7 @@ const steps = [
     title: (
       <>
         Get access to{" "}
-        <span className="bg-black text-white px-2 py-0.5 rounded-md">
+        <span className="bg-black text-white px-2 py-0.5 rounded-md inline-block rotate-2">
           courses 📚
         </span>
       </>
@@ -32,7 +32,7 @@ const steps = [
     title: (
       <>
         Use{" "}
-        <span className="bg-black text-white px-2 py-0.5 rounded-md">
+        <span className="bg-black text-white px-2 py-0.5 rounded-md inline-block -rotate-2">
           🚀 20+
         </span>{" "}
         AI Assistants
@@ -46,7 +46,7 @@ const steps = [
     title: (
       <>
         Get support and{" "}
-        <span className="bg-black text-white px-2 py-0.5 rounded-md">
+        <span className="bg-black text-white px-2 py-0.5 rounded-md inline-block rotate-2">
           ready-to-use 👌
         </span>{" "}
         templates
@@ -60,7 +60,7 @@ const steps = [
     title: (
       <>
         Start offering{" "}
-        <span className="bg-black text-white px-2 py-0.5 rounded-md">
+        <span className="bg-black text-white px-2 py-0.5 rounded-md inline-block -rotate-2">
           💻 your
         </span>{" "}
         services
@@ -74,38 +74,29 @@ const steps = [
 const HowItWorks = () => {
   return (
     <section id="howitworks" className="relative py-16">
-      <h2 className="text-center text-3xl font-bold mb-12">How It Works</h2>
+      <h2 className="text-center text-3xl sm:text-4xl font-bold mb-12">
+        How It Works
+      </h2>
 
       <div className="space-y-12 relative">
         {steps.map((step, index) => (
           <div
             key={step.number}
-            className={`flex items-start gap-6 max-w-3xl mx-auto ${
-              index % 2 === 0 ? "flex-row" : "flex-row-reverse"
+            className={`flex flex-col sm:flex-row items-center sm:items-start gap-6 max-w-4xl mx-auto ${
+              index % 2 === 0 ? "sm:flex-row" : "sm:flex-row-reverse"
             }`}
           >
-            <svg
-              className="absolute inset-0 w-full h-full -z-10"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M 150 50 Q 300 150 150 250 Q 0 350 150 450"
-                stroke="#2563eb"
-                strokeWidth="2"
-                strokeDasharray="4 4"
-                fill="none"
-              />
-            </svg>
-
             <div className="flex-shrink-0">
-              <div className="w-15 h-15 text-2xl flex items-center justify-center bg-blue-600 text-white font-bold rounded-full shadow">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 text-xl sm:text-2xl flex items-center justify-center bg-blue-600 text-white font-bold rounded-full shadow-md">
                 {step.number}
               </div>
             </div>
 
-            <div className="bg-[#fafafa] rounded-xl shadow p-6 flex-1 transform transition duration-300 hover:scale-105">
-              <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
-              <p className="text-gray-600 text-lg leading-relaxed">
+            <div className="bg-[#fafafa] rounded-xl shadow p-5 sm:p-6 flex-1 w-full transform transition duration-300 hover:scale-105">
+              <h3 className="text-lg sm:text-xl font-semibold mb-2">
+                {step.title}
+              </h3>
+              <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
                 {step.description}
               </p>
             </div>
