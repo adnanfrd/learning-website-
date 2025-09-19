@@ -3,6 +3,7 @@
 import { ChevronLeft } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 type Item =
   | {
@@ -29,6 +30,7 @@ type Item =
       id: string;
       type: "scale"; // 1 - 5, auto-next on selection
       text: string;
+      textbox?: string;
     }
   | {
       id: string;
@@ -87,7 +89,7 @@ const steps: Step[] = [
       {
         id: "3",
         type: "checkbox",
-        text: "What challenges are you facing in your current job? Choose all that apply",
+        text: "What challenges are you facing in your current job?",
         options: [
           "Low salary",
           "Lack of free time",
@@ -104,7 +106,7 @@ const steps: Step[] = [
         title: "We know how to help you!",
         description:
           "120 000 people became AI-experts with us and left their work related struggles in the past!",
-        image: "/next-step.png",
+        image: "/trans1.png",
         hideBars: true,
       },
       {
@@ -134,12 +136,16 @@ const steps: Step[] = [
       {
         id: "7",
         type: "scale",
-        text: 'How true is this for you? "I like the idea of earning with AI, but I’m not sure I can actually do it."',
+        text: "How true is this for you?",
+        textbox:
+          '"I like the idea of earning with AI, but I’m not sure I can actually do it."',
       },
       {
         id: "8",
         type: "scale",
-        text: 'How true is this for you? "I know I’m capable of more, but I don’t know where to start — and that frustrates me."',
+        text: "How true is this for you?",
+        textbox:
+          '"I know I’m capable of more, but I don’t know where to start — and that frustrates me."',
       },
       {
         id: "9",
@@ -153,7 +159,7 @@ const steps: Step[] = [
         title: "Your coding skills are a huge advantage",
         description:
           "With your coding skills you can master AI in just 1 week! Just use our step-by-step guide.",
-        image: "/logo.png",
+        image: "/whatwomen.avif",
         hideBars: true,
       },
       {
@@ -208,7 +214,7 @@ const steps: Step[] = [
         title: "Leave Financial Stress and Worries Behind!",
         description:
           "You can start building AI chatbots with us and sell one chatbot for average $2000.\n\nThis course is for educational purposes only and does not guarantee specific results. Success depends on individual effort and application.",
-        image: "/next-step.png",
+        image: "/income.png",
       },
       {
         id: "2-5",
@@ -236,7 +242,7 @@ const steps: Step[] = [
       {
         id: "2-7",
         type: "radio",
-        text: "How many hours do you prefer to work each day? Currently:",
+        text: "How many hours do you prefer to work each day?",
         options: [
           "Less than 4 hours",
           "4-6 hours",
@@ -256,7 +262,7 @@ const steps: Step[] = [
         title: "Imagine building AI chatbots",
         description:
           "Setting up one chatbot takes as little as 2 hours, depending on the complexity - and can get you anywhere from $2000 to $10000.\n\nThis course is for educational purposes only and does not guarantee specific results. Success depends on individual effort and application.",
-        image: "/next-step.png",
+        image: "/chatbot.png",
       },
     ],
   },
@@ -279,13 +285,13 @@ const steps: Step[] = [
         type: "checkbox",
         text: "Which AI tools are you familiar with? Choose all that apply",
         options: [
-          "ChatGPT",
-          "Claude",
-          "Gemini",
-          "Midjourney",
-          "DALL-E",
-          "Runway",
-          "Eleven Labs",
+          "🤖 ChatGPT",
+          "🧠 Claude",
+          "🌌 Gemini",
+          "🎨 Midjourney",
+          "🖼️ DALL-E",
+          "🎥 Runway",
+          "🎙️ Eleven Labs",
           "No experience yet, but I’m excited to learn",
         ],
       },
@@ -300,7 +306,7 @@ const steps: Step[] = [
         type: "transition",
         title:
           "Get free access to 15+ AI tools from JobEscape – text, images, video, voice automation, and more!",
-        image: "/next-step.png",
+        image: "/mobile.png",
       },
       {
         id: "3-5",
@@ -323,7 +329,7 @@ const steps: Step[] = [
         title: "AI Chatbot for Customer Support",
         description:
           "💰 Freelancer Cost: $500 - $5,000\n\nAnswers customer inquiries 24/7\nHandles order tracking and issue resolution\nIntegrates with WhatsApp, Facebook, and etc.\nUses NLP to understand and respond conversationally.",
-        image: "/next-step.png",
+        image: "/support.png",
       },
       {
         id: "3-8",
@@ -331,7 +337,7 @@ const steps: Step[] = [
         title: "AI Sales Agent",
         description:
           "💰 Freelancer Cost: $2,000 - $10,000\n\nAutomates lead generation\nQualifies leads using AI-driven conversations\nEngages and nurtures leads through emails and messages.\nIntegrates with CRM systems (Salesforce, HubSpot).",
-        image: "/next-step.png",
+        image: "/support.png",
       },
       {
         id: "3-9",
@@ -339,7 +345,7 @@ const steps: Step[] = [
         title: "AI Marketing Agent – Automated Social Media Posting",
         description:
           "Freelancer Cost: $3,000 - $12,000\n\nAutomates social media posting & scheduling\nAnalyzes market trends and audience engagement\nCreates AI-generated content (text, images, videos)\nRuns AI-optimized ad campaigns.",
-        image: "/next-step.png",
+        image: "/support.png",
       },
       {
         id: "3-10",
@@ -347,7 +353,7 @@ const steps: Step[] = [
         title: "AI-Based Resume Screening for HR",
         description:
           "Freelancer Cost: $2,500 - $8,000\n\nScans and ranks resumes based on job descriptions\nUses NLP to match skills and experience\nFilters out irrelevant applications.\nReduces HR workload by up to 70%.",
-        image: "/next-step.png",
+        image: "/support.png",
       },
       {
         id: "3-11",
@@ -654,10 +660,10 @@ export default function QuizPage() {
           return (
             <div
               key={s.id}
-              className="h-2 rounded-full bg-gray-200 flex-1 relative overflow-hidden"
+              className="h-3 rounded-full bg-gray-200 flex-1 relative overflow-hidden"
             >
               <div
-                className={`absolute top-0 left-0 h-2 transition-all`}
+                className={`absolute top-0 left-0 h-3 transition-all`}
                 style={{
                   width: widthStyle,
                   background: isPast || isCurrent ? "#2563EB" : "#E5E7EB", // blue-600 or gray-200
@@ -677,9 +683,22 @@ export default function QuizPage() {
           <button onClick={goPrev} className="text-2xl cursor-pointer">
             <ChevronLeft />
           </button>
-          <span className="absolute left-1/2 -translate-x-1/2 text-lg text-gray-900 font-medium">
-            My Profile
-          </span>
+          {currentItem &&
+            (["transition", "content", "input"].includes(currentItem.type) ? (
+              <div className="absolute left-1/2 -translate-x-1/2">
+                <Image
+                  src="/logo_white_desktop.webp"
+                  alt="Logo"
+                  width={120}
+                  height={120}
+                  className="h-auto w-[120px]"
+                />
+              </div>
+            ) : (
+              <span className="absolute left-1/2 -translate-x-1/2 text-lg text-gray-900 font-medium">
+                My Profile
+              </span>
+            ))}
         </div>
 
         {!hideBars && renderTopBars()}
@@ -691,54 +710,61 @@ export default function QuizPage() {
         ) : (
           <>
             {/* Render by type */}
-           {currentItem.type === "radio" && (
-  <div>
-    <h2 className="text-2xl font-bold mb-6">{currentItem.text}</h2>
-    <div className="flex flex-col gap-4">
-      {currentItem.options.map((opt) => (
-        <label
-          key={opt}
-          className={`border rounded-lg p-4 flex items-center justify-between cursor-pointer transition
+            {currentItem.type === "radio" && (
+              <div>
+                <h2 className="text-2xl md:text-4xl font-semibold mb-6">
+                  {currentItem.text}
+                </h2>
+                <div className="flex flex-col gap-4">
+                  {currentItem.options.map((opt) => (
+                    <label
+                      key={opt}
+                      className={`border rounded-lg p-4 flex items-center justify-between cursor-pointer transition
           ${
             answers[currentItem.id] === opt
               ? "border-blue-600 bg-blue-50"
               : "border-gray-300"
           }`}
-          onClick={() => handleRadio(currentItem.id, opt, true)}
-        >
-          <span className="text-left">{opt}</span>
+                      onClick={() => handleRadio(currentItem.id, opt, true)}
+                    >
+                      <span className="text-left">{opt}</span>
 
-          {/* Custom radio with tick */}
-          <span
-            className={`w-5 h-5 flex items-center justify-center rounded-full border transition
+                      {/* Custom radio with tick */}
+                      <span
+                        className={`w-5 h-5 flex items-center justify-center rounded-full border transition
               ${
                 answers[currentItem.id] === opt
                   ? "bg-blue-600 border-blue-600"
                   : "border-gray-400"
               }`}
-          >
-            {answers[currentItem.id] === opt && (
-              <svg
-                className="w-3 h-3 text-white"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
+                      >
+                        {answers[currentItem.id] === opt && (
+                          <svg
+                            className="w-3 h-3 text-white"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M5 13l4 4L19 7"
+                            />
+                          </svg>
+                        )}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </div>
             )}
-          </span>
-        </label>
-      ))}
-    </div>
-  </div>
-)}
-
 
             {currentItem.type === "yesno" && (
               <div>
-                <h2 className="text-2xl font-bold mb-6">{currentItem.text}</h2>
+                <h2 className="text-2xl md:text-4xl font-semibold mb-6">
+                  {currentItem.text}
+                </h2>
                 <div className="flex flex-col gap-4">
                   {currentItem.options.map((opt) => (
                     <label
@@ -767,7 +793,9 @@ export default function QuizPage() {
 
             {currentItem.type === "checkbox" && (
               <div>
-                <h2 className="text-2xl font-bold mb-6">{currentItem.text}</h2>
+                <h2 className="text-2xl md:text-4xl font-semibold mb-6">
+                  {currentItem.text}
+                </h2>
                 <div className="flex flex-col gap-4 mb-6">
                   {currentItem.options.map((opt) => {
                     const set = checkboxState[currentItem.id];
@@ -817,15 +845,23 @@ export default function QuizPage() {
 
             {currentItem.type === "scale" && (
               <div>
-                <h2 className="text-2xl font-bold mb-6">{currentItem.text}</h2>
-                <div className="flex gap-3 justify-center mb-6">
+                <h2 className="text-2xl md:text-4xl font-semibold mb-6">
+                  {currentItem.text}
+                </h2>
+
+                <div className="p-6 bg-[#edf3ff] border border-blue-400 rounded-lg mb-6">
+                  <p className="italic mb-6 text-gray-700">
+                    {currentItem.textbox}
+                  </p>
+                </div>
+                <div className="flex gap-4 justify-center mb-6">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <button
                       key={n}
                       onClick={() =>
                         handleRadio(currentItem.id, String(n), true)
                       }
-                      className="w-12 h-12 rounded-full border flex items-center justify-center"
+                      className="w-18 h-18 bg-[#f3f3f3] cursor-pointer hover:bg-blue-200 rounded-md flex items-center justify-center"
                       aria-label={`Rate ${n}`}
                     >
                       {n}
@@ -837,25 +873,38 @@ export default function QuizPage() {
 
             {currentItem.type === "transition" && (
               <div className="flex flex-col items-center text-center">
-                {currentItem.image && (
-                  <img
-                    src={currentItem.image}
-                    alt={currentItem.title}
-                    className="w-48 h-48 mb-6"
-                  />
-                )}
-                <h2 className="text-2xl font-bold mb-3">{currentItem.title}</h2>
+                 <div >
+                <Image
+                  src="/logo2.png"
+                  alt="Logo"
+                  width={200}
+                  height={200}
+                  className=" mb-4 text-blue-500 "
+                />
+              </div>
+                <h2 className="text-2xl md:text-3xl font-semibold mb-3">
+                  {currentItem.title}
+                </h2>
                 {currentItem.description && (
                   <p className="mb-6 whitespace-pre-line text-gray-700">
                     {currentItem.description}
                   </p>
                 )}
-                <button
-                  onClick={() => handleContinue(true)}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold"
-                >
-                  Continue
-                </button>
+                {currentItem.image && (
+                  <img
+                    src={currentItem.image}
+                    alt={currentItem.title}
+                    className="w-100 rounded-3xl h-100 md:w-150 md:h-150 mb-6"
+                  />
+                )}
+                <div className="fixed bottom-6 left-1/2 -translate-x-1/2">
+                  <button
+                    onClick={() => handleContinue(true)}
+                    className="w-40  bg-blue-600 text-white py-3 rounded-lg font-semibold"
+                  >
+                    Continue
+                  </button>
+                </div>
               </div>
             )}
 

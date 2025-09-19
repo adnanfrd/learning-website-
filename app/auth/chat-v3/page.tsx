@@ -1,22 +1,19 @@
 "use client";
-
 import React, { useState } from "react";
 import Image from "next/image";
 import { Menu } from "lucide-react";
-  import { useRouter } from "next/navigation";
-
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function Home() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-const router = useRouter();
-
+  const router = useRouter();
 
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-blue-600 to-blue-900 text-white overflow-x-hidden">
-     
       <header className="p-10 text-end">
         <button className="cursor-pointer" onClick={() => setSidebarOpen(true)}>
-          <Menu/>
+          <Menu />
         </button>
       </header>
 
@@ -32,34 +29,37 @@ const router = useRouter();
           ✕
         </button>
         <nav className="mt-16 flex flex-col gap-4 px-6">
-          <a href="/auth/login" className="hover:text-blue-600">
+          <Link href="/auth/login" className="hover:text-blue-600">
             Login
-          </a>
-          <a href="#" className="hover:text-blue-600">
+          </Link>
+          <Link href="/terms/privacy-policy" className="hover:text-blue-600">
             Privacy Policy
-          </a>
-          <a href="#" className="hover:text-blue-600">
+          </Link>
+          <Link href="/terms/terms-conditions" className="hover:text-blue-600">
             Money-Back Policy
-          </a>
-          <a href="#" className="hover:text-blue-600">
+          </Link>
+          <Link
+            href="/terms/subscription-terms"
+            className="hover:text-blue-600"
+          >
             Subscription Policy
-          </a>
-          <a href="#" className="hover:text-blue-600">
+          </Link>
+          <Link href="/" className="hover:text-blue-600">
             Help Center
-          </a>
+          </Link>
         </nav>
       </div>
 
       <main className="flex flex-col items-center text-center px-4 py-2">
-         <div className="mb-2">
-        <Image
-          src="/logo_white_desktop.webp"
-          alt="Background Pattern Top"
-          width={120}
-          height={120}
-          className="w-full h-auto"
-        />
-      </div>
+        <div className="mb-2">
+          <Image
+            src="/logo_white_desktop.webp"
+            alt="Background Pattern Top"
+            width={120}
+            height={120}
+            className="w-full h-auto"
+          />
+        </div>
         <h2 className="text-2xl md:text-3xl font-bold">
           EARN $70K-$100K per YEAR <br /> AUTOMATING TASKS WITH AI
         </h2>
@@ -104,9 +104,9 @@ const router = useRouter();
       </main>
 
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2">
-        <button 
-         onClick={() => router.push("/quiz")}
-        className="bg-blue-500 hover:bg-blue-700 px-8 py-3 rounded-lg font-bold shadow-lg"
+        <button
+          onClick={() => router.push("/quiz")}
+          className="bg-blue-500 hover:bg-blue-700 px-8 py-3 rounded-lg font-bold shadow-lg"
         >
           Get started
         </button>
