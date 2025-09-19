@@ -2,19 +2,17 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  MessageCircle,
-  Paperclip,
-  Mic,
-  Smile,
-  Send,
-  X,
-} from "lucide-react";
+import { MessageCircle, Paperclip, Mic, Smile, Send, X } from "lucide-react";
 
 const emojis = ["😀", "😂", "🥳", "😍", "👍", "🎉", "🙏", "🔥"];
 
-export default function SupportButton() {
-  const [open, setOpen] = useState(false);
+export default function SupportButton({
+  open,
+  setOpen,
+}: {
+  open: boolean;
+  setOpen: (v: boolean) => void;
+}) {
   const [messages, setMessages] = useState<
     { text: string; sender: "user" | "bot" | "typing" }[]
   >([]);
@@ -28,11 +26,9 @@ export default function SupportButton() {
     setInput("");
     setShowEmoji(false);
 
-    // Show typing dots
     setMessages((prev) => [...prev, { text: "", sender: "typing" }]);
 
     setTimeout(() => {
-      // Replace typing with bot reply
       setMessages((prev) => {
         const filtered = prev.filter((m) => m.sender !== "typing");
         return [
@@ -48,13 +44,16 @@ export default function SupportButton() {
 
   return (
     <>
-      {/* Floating Button */}
       <button
         className="fixed bottom-6 right-6 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition"
         aria-label="Support"
         onClick={() => setOpen(!open)}
       >
-        {open ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
+        {open ? (
+          <X className="w-6 h-6" />
+        ) : (
+          <MessageCircle className="w-6 h-6" />
+        )}
       </button>
 
       {/* Popup */}
@@ -65,19 +64,34 @@ export default function SupportButton() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 40 }}
             transition={{ duration: 0.3 }}
-            className="fixed bottom-20 right-6 w-80 sm:w-96 h-[480px] bg-white shadow-2xl rounded-xl flex flex-col overflow-hidden"
+            className="fixed bottom-20 z-10 right-6 w-80 sm:w-96 h-[480px] bg-white shadow-2xl rounded-xl flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="bg-blue-600 text-white p-4 flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <div className="flex -space-x-2">
-                  <img src="/photo.png" alt="avatar" className="w-8 h-8 rounded-full border-2 border-white" />
-                  <img src="/photo1.png" alt="avatar" className="w-8 h-8 rounded-full border-2 border-white" />
-                  <img src="/app-icon.png" alt="avatar" className="w-8 h-8 rounded-full border-2 border-white" />
+                  <img
+                    src="/photo.png"
+                    alt="avatar"
+                    className="w-8 h-8 rounded-full border-2 border-white"
+                  />
+                  <img
+                    src="/photo1.png"
+                    alt="avatar"
+                    className="w-8 h-8 rounded-full border-2 border-white"
+                  />
+                  <img
+                    src="/app-icon.png"
+                    alt="avatar"
+                    className="w-8 h-8 rounded-full border-2 border-white"
+                  />
                 </div>
                 <span className="font-semibold">Jobescape.me</span>
               </div>
-              <button onClick={() => setOpen(false)} className="text-white text-lg">
+              <button
+                onClick={() => setOpen(false)}
+                className="text-white text-lg"
+              >
                 &times;
               </button>
             </div>
@@ -87,12 +101,17 @@ export default function SupportButton() {
               {messages.length === 0 ? (
                 <>
                   <div className="bg-white shadow-sm p-3 rounded-lg mb-3">
-                    <p className="text-gray-700">Please describe your issue in detail.</p>
+                    <p className="text-gray-700">
+                      Please describe your issue in detail.
+                    </p>
                     <p className="text-gray-500 text-xs mt-1">
-                      This will help Support Team resolve the situation as quickly as possible ⭐
+                      This will help Support Team resolve the situation as
+                      quickly as possible ⭐
                     </p>
                   </div>
-                  <p className="text-xs text-gray-400">Waiting for a teammate...</p>
+                  <p className="text-xs text-gray-400">
+                    Waiting for a teammate...
+                  </p>
                 </>
               ) : (
                 messages.map((msg, idx) => {
@@ -180,7 +199,9 @@ export default function SupportButton() {
                 </button>
               </div>
 
-              <div className="text-center text-xs text-gray-400">Powered by Fin</div>
+              <div className="text-center text-xs text-gray-400">
+                Powered by Fin
+              </div>
             </div>
           </motion.div>
         )}

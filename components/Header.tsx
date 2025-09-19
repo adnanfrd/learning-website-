@@ -4,9 +4,12 @@ import Image from "next/image";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { useSupport } from "@/components/SupportProvider";
+
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { setOpen } = useSupport();
 
   return (
     <nav className="flex items-center justify-between px-4 sm:px-6 md:px-10 py-4 sm:py-6 bg-white relative shadow-sm">
@@ -60,15 +63,16 @@ const Header = () => {
             FAQ <ArrowRight size={14} />
           </motion.span>
         </Link>
-        <Link href="/contact">
+    
           <motion.span
             whileHover={{ scale: 1.08 }}
             transition={{ duration: 0.2 }}
+            onClick={() => setOpen(true)}
             className="flex items-center gap-1 text-black py-2 px-2 hover:bg-gray-100 rounded cursor-pointer"
           >
             Contact <ArrowRight size={14} />
           </motion.span>
-        </Link>
+   
         <Link href="/reviews">
           <motion.span
             whileHover={{ scale: 1.08 }}

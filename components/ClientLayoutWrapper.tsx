@@ -4,6 +4,7 @@
 import { usePathname } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/app/terms/Footer";
+import { SupportProvider } from "./SupportProvider";
 
 export default function ClientLayoutWrapper({
   children,
@@ -29,7 +30,9 @@ export default function ClientLayoutWrapper({
 
   return (
     <>
+    <SupportProvider>
       {!hideLayout && <Header />}
+      </SupportProvider>
       <main>{children}</main>
       {!hideLayout && <Footer />}
     </>
