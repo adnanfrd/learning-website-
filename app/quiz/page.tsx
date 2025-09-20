@@ -120,7 +120,6 @@ const steps: Step[] = [
           "Yes, and I still want to try",
         ],
       },
-      // Note: Steps are allowed to contain more than 5 items — progress per step is calculated by answered items / total items
       {
         id: "6",
         type: "radio",
@@ -172,7 +171,7 @@ const steps: Step[] = [
           "Emma R. | UK — Didn’t expect much… but it actually works! I built a WhatsApp chatbot for a local store and made $750. (June 3, 2025)",
           "Carlos M. | California, USA — Side hustle turned full-time income — now building AI sales agents. (April 28, 2025)",
         ],
-        image: "/logo.png",
+        image: "/review12.png",
         ratingsBlock: true,
       },
     ],
@@ -367,7 +366,7 @@ const steps: Step[] = [
         title: "83.3% Success Rate",
         description:
           "We will show you all the methods of finding clients and consider all channels, so you will definitely find your client. 83.3% of our students find their first client within 1 month.",
-        image: "/next-step.png",
+        image: "/successrate.png",
       },
       {
         id: "3-13",
@@ -380,7 +379,7 @@ const steps: Step[] = [
         id: "3-14",
         type: "transition",
         title: "Here’s Your AI-Driven Income Growth Profile",
-        image: "/next-step.png",
+        image: "/potential.png",
       },
     ],
   },
@@ -429,7 +428,7 @@ const steps: Step[] = [
         title: "Your Personal AI-Driven Income Growth Plan",
         description:
           "We predict you'll have $5000-$10000 by 01 Dec\nYour big goal: Close student loan",
-        image: "/next-step.png",
+        image: "/plan.png",
       },
       {
         id: "4-5",
@@ -455,10 +454,11 @@ const steps: Step[] = [
         type: "transition",
         title: "adnan, your 4-week AI-Expert Plan is ready!",
         description: "",
-        image: "/next-step.png",
+        image: "mobile.png",
       },
     ],
   },
+  
   {
     id: "bar-5",
     items: [
@@ -873,29 +873,30 @@ export default function QuizPage() {
 
             {currentItem.type === "transition" && (
               <div className="flex flex-col items-center text-center">
-                 <div >
-                <Image
-                  src="/logo2.png"
-                  alt="Logo"
-                  width={200}
-                  height={200}
-                  className=" mb-4 text-blue-500 "
-                />
-              </div>
+                <div>
+                  <Image
+                    src="/logo2.png"
+                    alt="Logo"
+                    width={200}
+                    height={200}
+                    className=" mb-4 text-blue-500 "
+                  />
+                </div>
                 <h2 className="text-2xl md:text-3xl font-semibold mb-3">
                   {currentItem.title}
                 </h2>
-                {currentItem.description && (
-                  <p className="mb-6 whitespace-pre-line text-gray-700">
-                    {currentItem.description}
-                  </p>
-                )}
+
                 {currentItem.image && (
                   <img
                     src={currentItem.image}
                     alt={currentItem.title}
                     className="w-100 rounded-3xl h-100 md:w-150 md:h-150 mb-6"
                   />
+                )}
+                {currentItem.description && (
+                  <p className="mb-6 whitespace-pre-line text-gray-700">
+                    {currentItem.description}
+                  </p>
                 )}
                 <div className="fixed bottom-6 left-1/2 -translate-x-1/2">
                   <button
