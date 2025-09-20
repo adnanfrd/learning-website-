@@ -4,6 +4,8 @@ import Image from "next/image";
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import FreelancerSection from "@/components/reviewpage/FreelancerSection";
+import QuizSection from "@/components/homePage/QuizSection";
 
 const ReviewHero = () => {
   return (
@@ -54,6 +56,8 @@ const ReviewHero = () => {
         </div>
       </section>
       <ReviewsSection />
+      <FreelancerSection/>
+      <QuizSection/>
     </>
   );
 };
