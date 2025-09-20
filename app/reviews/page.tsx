@@ -1,6 +1,9 @@
+"use client";
 import ReviewsSection from "@/components/reviewpage/ReviewsSection";
 import Image from "next/image";
 import React from "react";
+import { motion } from "framer-motion";
+import Link from "next/link";
 
 const ReviewHero = () => {
   return (
@@ -13,23 +16,30 @@ const ReviewHero = () => {
             </span>
 
             <h2 className="mt-6 text-4xl font-bold text-[#1e1b4b] leading-snug">
-              Real Reviews from People <br />
+              Real Reviews from People
               Who Started Freelancing with Us
             </h2>
 
             <div className="flex items-center justify-center md:justify-start gap-2 mt-6">
               <Image
-                src="/rating.png"
+                src="/rating-removebg-preview.png"
                 alt="Trustpilot stars"
                 width={120}
                 height={24}
-      
               />
             </div>
 
-            <button className="mt-8 px-6 py-3 transform hover:scale-105 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium rounded-lg transition">
-              Read reviews
-            </button>
+            <Link href="#reviews">
+              <motion.button
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 300 }}
+                className="mt-8 px-6 py-3 bg-[#2563eb] cursor-pointer
+               hover:bg-[#1d4ed8] text-white font-medium rounded-lg"
+              >
+                Read reviews
+              </motion.button>
+            </Link>
           </div>
 
           <div className="mt-10 md:mt-0">
