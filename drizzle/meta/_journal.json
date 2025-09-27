@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1725503601816,
+      "tag": "0000_setup",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1758871400087,
+      "tag": "0001_add-todos",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1758880545816,
+      "tag": "0002_nosy_speed_demon",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1758935072811,
+      "tag": "0003_gifted_yellow_claw",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1758935180355,
+      "tag": "0004_melodic_juggernaut",
+      "breakpoints": true
+    }
+  ]
+}
